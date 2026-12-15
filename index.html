@@ -52,7 +52,7 @@ header img{width:var(--profile-size);height:var(--profile-size);flex:none}
 .profile-info p{margin:0}
 .section-heading{margin:0 0 16px;border-bottom:1px solid var(--ink);padding:0}
 .section-toggle{font-family:'IBM Plex Sans',Arial,sans-serif;font-weight:400;font-size:16px;letter-spacing:-.012em;line-height:1.4;color:var(--ink);background:#fff;border:0;display:flex;align-items:center;justify-content:space-between;padding:0 0 9px;width:100%;text-align:left;cursor:pointer}
-.section-toggle:hover,.section-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.section-heading{transition:border-color .18s}.section-toggle{transition:color .18s}.section-toggle:hover,.section-toggle:focus-visible{outline:none;color:var(--accent-dark)}.section-heading:has(.section-toggle:hover),.section-heading:has(.section-toggle:focus-visible){border-bottom-color:var(--accent)}
 .section-chevron{width:18px;height:18px;flex:none;transition:transform .18s}
 .section-toggle[aria-expanded="false"] .section-chevron{transform:rotate(-90deg)}
 .project-grid[hidden]{display:none}
