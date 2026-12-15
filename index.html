@@ -9,16 +9,16 @@ h1{font-size:23px;line-height:1.15;font-weight:600;letter-spacing:-.045em;margin
 header p{margin:4px 0;font-size:12px}.locations{color:var(--muted);white-space:nowrap}
 a{color:inherit;text-decoration:none}a:hover{color:var(--accent-dark)}
 #grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tile{position:relative;display:flex;flex-direction:column;aspect-ratio:1;min-width:0;min-height:0;border:1px solid var(--ink);background:#fff;transition:border-color .18s,box-shadow .18s;overflow:hidden}
+.tile{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);aspect-ratio:1;min-width:0;min-height:0;border:1px solid var(--ink);background:#fff;transition:border-color .18s,box-shadow .18s;overflow:hidden}
 .tile:is(:hover,:focus-within,.selected){border-color:var(--accent-dark);box-shadow:0 0 0 2px var(--accent)}
 .card-head{background:#fff;color:inherit;border:0;border-bottom:1px solid var(--ink);padding:12px 12px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left;min-height:62px;width:100%;font:inherit;cursor:pointer;transition:background .18s}
 .tile:is(:hover,:focus-within,.selected) .card-head{background:#edf6f4;border-color:var(--accent-dark)}
 .card-title{font-size:15px;line-height:1.2;font-weight:600;letter-spacing:-.025em;display:block;min-width:0;overflow-wrap:anywhere}
 .meta{font-size:10px;line-height:1.4;color:var(--muted);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;flex-shrink:0}
 .meta span{display:block}.meta .duration{font-weight:600;color:var(--ink)}
-.body{position:relative;flex:1;min-height:0;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
-.media,.media-link{display:block;width:100%;height:100%;border:0;min-height:0;object-fit:cover}
-video.media{object-fit:contain;background:#fff}.media-link img{object-fit:cover}.missing{display:grid;place-items:center;text-align:center;padding:20px;object-fit:contain}
+.body{position:relative;min-height:0;min-width:0;overflow:hidden;background:#fff;padding:0;margin:0;display:block}
+.media,.media-link{display:block;width:100%;height:100%;border:0;min-height:0;min-width:0;padding:0;margin:0;object-fit:cover}.body>.media,.body>.media-link{position:absolute;inset:0}
+video.media{object-fit:contain;object-position:center top;background:#000}.body:has(video){background:#000}.media-link img{object-fit:cover}.missing{display:grid;place-items:center;text-align:center;padding:20px;object-fit:contain}
 .summary{position:absolute;z-index:2;inset:auto 0 auto 0;top:0;padding:13px 12px;background:rgba(255,255,255,.97);border-bottom:1px solid var(--accent);font-size:12px;line-height:1.5;color:var(--ink);opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s;pointer-events:none}
 .tile:is(:hover,:focus-within,.details-open):not(.playing) .summary{opacity:1;transform:translateY(0)}
 .card-head:focus-visible,.media-link:focus-visible,video:focus-visible{outline:2px solid var(--accent-dark);outline-offset:-3px}
@@ -31,9 +31,9 @@ video.media{object-fit:contain;background:#fff}.media-link img{object-fit:cover}
 const projects=[
 {title:'Fight Dirty: Love, Boys', cover:'https://candyjar.com/_next/image?url=https%3A%2F%2Fimages-cdn.getgalatea.com%2Fgalateatv%2Fcovers-comp%2Fb7c76d7c-5e1f-4d34-9fea-2baea4d3fce3-fight_dirty_love_boys_gtv-series-promotional-image-horizontal.webp&w=1920&q=90', url:'https://candyjar.com/en/series/fight-dirty-love-boys-967',duration:"39 min",date:"Nov 29, 2026",summary:"Visual development and character design for CandyJar’s animated adaptation. Co-produced the series with a three-person team in 2.5 weeks; generated approximately one-third of its footage."},
 {title:'My Grumpy Alpha Boss', cover:'https://candyjar.com/_next/image?url=https%3A%2F%2Fimages-cdn.getgalatea.com%2Fgalateatv%2Fcovers-comp%2F49d12e23-d3a7-465a-be39-dddec0b9b0b3-my_grumpy_alpha_boss_gtv-series-promotional-image-horizontal.webp&w=1080&q=90', url:'https://candyjar.com/en/series/my-grumpy-alpha-boss-926',duration:"60 min",date:"Nov 1, 2026",summary:"Contributed to the final 15-minute production sprint, refining location assets, blocking and shot generation for CandyJar’s first AI series."},
-{title:'The Broken Peace', provider:'mp4',videoId:'assets/the-broken-peace.mp4',cover:'assets/the-broken-peace.jpg',portrait:true,duration:"1:04",date:"Aug 2026",summary:"End-to-end AI trailer production, from character and location design to shot generation, editing, music and sound."},
+{title:'The Broken Peace', provider:'mp4',videoId:'assets/the-broken-peace.mp4',cover:'assets/the-broken-peace.jpg',portrait:true,duration:"1:04",date:"Aug 2026",summary:"Produced Inkitt’s first sci-fi trailer end to end, from character and location design to footage generation, editing, music and sound."},
 {title:'Fairy Godmother Inc.', provider:'mp4',videoId:'assets/fairy-godmother-inc.mp4',cover:'assets/fairy-godmother-inc.jpg',portrait:true,duration:"0:59",date:"Sep 2026",summary:"Produced the trailer from script through final edit. Its initial paid campaign exceeded 10,000 views; subsequently developed location and prop assets for the planned adaptation."},
-{title:"A Fae’s Tale", provider:'mp4',videoId:'assets/a-faes-tale.mp4',cover:'assets/a-faes-tale.jpg',portrait:true,duration:"0:56",date:"2026",summary:"Created a one-minute fantasy trailer, directing the visual development, performances, footage, music and final edit."},
+{title:"A Fae’s Tale", provider:'mp4',videoId:'assets/a-faes-tale.mp4',cover:'assets/a-faes-tale.jpg',portrait:true,duration:"0:56",date:"2026",summary:"Created the fantasy trailer from visual development through final edit. The project is currently being adapted into a full series."},
 {title:'Anime NYC Showcase — 2nd Set AI', provider:'mp4',videoId:'assets/animenyc-showcase.mp4',cover:'assets/animenyc-showcase.jpg',portrait:true,duration:"3:00",date:"Aug 2025",summary:"Anime concept showcase featuring character-consistent generation, keyframe automation and animation developed at 2nd Set AI."},
 {title:'Multi-view virtual staging', cover:'https://image.edensign.io/1080x0/filters:quality(75)/assets/_shared/backgrounds/landing-page.v1.jpg', url:'https://edensign.io/multi-view-virtual-staging',duration:"",date:"2025–26",summary:"Fine-tuned generative image models for spatially consistent interior staging across camera angles, with benchmarking and a serverless inference API."}
 ];
